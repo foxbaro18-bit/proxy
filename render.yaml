@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: myproxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /login.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Render generates a random password for you. See it in the Render dashboard
+      # under Environment > PASSWORD. Delete this var to make the site public.
+      - key: PASSWORD
+        generateValue: true
